@@ -36,6 +36,7 @@ import org.oxycblt.auxio.list.adapter.SelectionIndicatorAdapter
 import org.oxycblt.auxio.list.recycler.FastScrollRecyclerView
 import org.oxycblt.auxio.list.recycler.SongViewHolder
 import org.oxycblt.auxio.list.sort.Sort
+import org.oxycblt.auxio.list.sort.songSortDate
 import org.oxycblt.auxio.music.IndexingState
 import org.oxycblt.auxio.music.MusicViewModel
 import org.oxycblt.auxio.playback.PlaybackViewModel
@@ -124,7 +125,7 @@ class SongListFragment :
 
             // Date -> Use year of the range minimum
             is Sort.Mode.ByDate -> {
-                val year = song.album.dates?.min?.year ?: return null
+                val year = songSortDate(song.date, song.album.dates)?.year ?: return null
                 FastScrollRecyclerView.PopupProvider.PopupData(getString(R.string.fmt_number, year))
             }
 

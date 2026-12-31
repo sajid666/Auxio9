@@ -76,12 +76,18 @@ private class DocumentPathFactoryImpl(
                 val contentUri = ContentUris.withAppendedId(prefix, numericId)
 
                 val path =
-                    context.contentResolverSafe.useQuery(
-                        contentUri,
-                        mediaStorePathInterpreterFactory.projection,
-                    ) {
-                        it.moveToFirst()
-                        mediaStorePathInterpreterFactory.wrap(it).extract()
+                    try {
+                        context.contentResolverSafe.useQuery(
+                            contentUri,
+                            mediaStorePathInterpreterFactory.projection,
+                        ) {
+                            it.moveToFirst()
+                            mediaStorePathInterpreterFactory.wrap(it).extract()
+                        }
+                    } catch (_: Exception) {
+                        // Some document providers fail when queried with these reverse-engineered
+                        // URIs.
+                        null
                     }
 
                 if (path != null) {
