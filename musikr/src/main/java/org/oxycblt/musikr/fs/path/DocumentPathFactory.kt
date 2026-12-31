@@ -85,7 +85,8 @@ private class DocumentPathFactoryImpl(
                             mediaStorePathInterpreterFactory.wrap(it).extract()
                         }
                     } catch (_: Exception) {
-                        // Some document providers fail when queried with these reverse-engineered URIs.
+                        // Some document providers fail when queried with these reverse-engineered
+                        // URIs.
                         null
                     }
 
