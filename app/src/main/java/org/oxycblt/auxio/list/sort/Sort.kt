@@ -25,6 +25,11 @@ import org.oxycblt.musikr.Artist
 import org.oxycblt.musikr.Genre
 import org.oxycblt.musikr.Playlist
 import org.oxycblt.musikr.Song
+import org.oxycblt.musikr.tag.Date
+
+/** Prefer the track's own release date, falling back to the album's earliest date. */
+internal fun songSortDate(songDate: Date?, albumDates: Date.Range?): Date? =
+    songDate ?: albumDates?.min
 
 /**
  * A sorting method.
@@ -229,8 +234,9 @@ data class Sort(val mode: Mode, val direction: Direction) {
                 songs.sortBy { it.disc }
                 songs.sortByDescending { it.album.name }
                 when (direction) {
-                    Direction.ASCENDING -> songs.sortBy { it.album.dates }
-                    Direction.DESCENDING -> songs.sortByDescending { it.album.dates }
+                    Direction.ASCENDING -> songs.sortBy { songSortDate(it.date, it.album.dates) }
+                    Direction.DESCENDING ->
+                        songs.sortByDescending { songSortDate(it.date, it.album.dates) }
                 }
             }
 

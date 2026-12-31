@@ -27,6 +27,7 @@ import android.os.Build
 import android.os.TransactionTooLargeException
 import android.view.View
 import android.view.WindowInsets
+import androidx.activity.result.ActivityResultLauncher
 import androidx.annotation.RequiresApi
 import androidx.appcompat.widget.AppCompatButton
 import androidx.coordinatorlayout.widget.CoordinatorLayout
@@ -428,3 +429,12 @@ fun Context.startIntent(intent: Intent) {
         }
     }
 }
+
+
+/** Launch an activity result request without crashing when no handler is installed. */
+inline fun <reified T> ActivityResultLauncher<T>.safeLaunch(context: Context, param: T) =
+    try {
+        launch(param)
+    } catch (e: ActivityNotFoundException) {
+        context.showToast(R.string.err_no_app)
+    }
