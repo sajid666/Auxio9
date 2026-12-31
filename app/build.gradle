@@ -50,6 +50,13 @@ android {
             versionNameSuffix "-DEBUG"
         }
 
+        // Separate installable build for physical-device testing.
+        deviceTest {
+            initWith debug
+            applicationIdSuffix ".debug.devicetest"
+            versionNameSuffix "-DEVICE-TEST"
+        }
+
         release {
             minifyEnabled true
             shrinkResources true
