@@ -430,7 +430,6 @@ fun Context.startIntent(intent: Intent) {
     }
 }
 
-
 /** Launch an activity result request without crashing when no handler is installed. */
 inline fun <reified T> ActivityResultLauncher<T>.safeLaunch(context: Context, param: T) =
     try {
